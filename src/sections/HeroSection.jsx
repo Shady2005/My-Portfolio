@@ -13,7 +13,9 @@ export const HeroSection = () => {
           <Col lg={7}>
             <div className="mb-3">
               <Badge className="tech-badge px-3 py-2">
-                <i className="bi bi-cpu-fill me-2" aria-hidden="true"></i>{profileData.title}
+                <i className="bi bi-cpu-fill me-2" aria-hidden="true"></i>
+                <span className="d-md-none">Frontend Developer</span>
+                <span className="d-none d-md-inline">{profileData.title}</span>
               </Badge>
             </div>
             <h1 id="hero-heading" className="display-4 fw-extrabold mb-3" style={{ color: 'var(--text-main)' }}>

@@ -67,6 +67,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  max-width: 100%;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -165,6 +166,11 @@ code, pre, .font-mono {
   font-family: var(--font-mono);
   font-weight: 500;
   transition: all 0.2s ease;
+  white-space: normal;
+  max-width: 100%;
+  display: inline-block;
+  line-height: 1.4;
+  word-break: break-word;
 }
 
 .tech-badge:hover {
@@ -294,6 +300,20 @@ code, pre, .font-mono {
 
   .tech-card {
     padding: 1.25rem !important;
+  }
+
+  #hero .container,
+  #hero .row {
+    overflow-x: hidden;
+  }
+
+  #hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .tech-badge {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.65rem;
   }
 }
 

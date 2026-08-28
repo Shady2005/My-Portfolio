@@ -17,7 +17,7 @@ export const HeroSection = () => {
               </Badge>
             </div>
             <h1 id="hero-heading" className="display-4 fw-extrabold mb-3" style={{ color: 'var(--text-main)' }}>
-              Engineering Scalable Backend & <span className="gradient-text">Business Tech Systems</span>
+              Engineering Modern Frontend &amp; <span className="gradient-text">Business Tech Systems</span>
             </h1>
             <p className="lead mb-4 pe-lg-3" style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.7' }}>
               {profileData.bio}
@@ -123,7 +123,7 @@ export const HeroSection = () => {
                 style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-color)', minHeight: '340px' }}
               >
                 <div>
-                  <p className="mb-2" style={{ color: 'var(--accent-cyan)', fontWeight: '600' }}>class BackendDeveloper:</p>
+                  <p className="mb-2" style={{ color: 'var(--accent-cyan)', fontWeight: '600' }}>class FrontendDeveloper:</p>
                   <p className="ps-3 mb-1 small" style={{ color: 'var(--text-main)' }}>
                     <span style={{ color: 'var(--accent-blue)' }}>name</span> = <span style={{ color: 'var(--accent-emerald)' }}>"{profileData.name}"</span>
                   </p>
@@ -137,7 +137,7 @@ export const HeroSection = () => {
                     <span style={{ color: 'var(--accent-blue)' }}>college</span> = <span style={{ color: 'var(--accent-emerald)' }}>"CIC (70% CS / 30% Biz)"</span>
                   </p>
                   <p className="ps-3 mb-1 small" style={{ color: 'var(--text-main)' }}>
-                    <span style={{ color: 'var(--accent-blue)' }}>focus</span> = [<span style={{ color: 'var(--accent-emerald)' }}>"PHP/Laravel"</span>, <span style={{ color: 'var(--accent-emerald)' }}>"MySQL"</span>, <span style={{ color: 'var(--accent-emerald)' }}>"DB Design"</span>]
+                    <span style={{ color: 'var(--accent-blue)' }}>focus</span> = [<span style={{ color: 'var(--accent-emerald)' }}>"React/JS"</span>, <span style={{ color: 'var(--accent-emerald)' }}>"HTML/CSS"</span>, <span style={{ color: 'var(--accent-emerald)' }}>"Responsive UI"</span>]
                   </p>
                 </div>
                 <div className="text-center mt-3 pt-3 border-top border-secondary">

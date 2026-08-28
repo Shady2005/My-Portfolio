@@ -35,7 +35,7 @@ export const ResumeSection = () => {
                 </div>
 
                 <p className="small mb-4 text-muted" style={{ lineHeight: '1.65' }}>
-                  A comprehensive overview of my software engineering capabilities, academic record at CIC (BTI), certifications, database management experience, and backend projects.
+                  A comprehensive overview of my software engineering capabilities, academic record at CIC (BTI), certifications, database management experience, and frontend web projects.
                 </p>
 
                 <div className="p-3 mb-4 rounded-3" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-color)' }}>
@@ -44,10 +44,10 @@ export const ResumeSection = () => {
                   </div>
                   <ul className="list-unstyled small mb-0 font-mono text-muted" style={{ fontSize: '0.85rem' }}>
                     <li className="mb-1">✓ Senior Business Technology Student at CIC</li>
-                    <li className="mb-1">✓ Full Stack PHP & Laravel Certified (120 hrs ITI)</li>
+                    <li className="mb-1">✓ Full Stack PHP &amp; Laravel Certified (120 hrs ITI)</li>
                     <li className="mb-1">✓ Cisco CCNA: Introduction to Networks</li>
                     <li className="mb-1">✓ 2x Database Internships at Summit Tech Solutions</li>
-                    <li>✓ Backend Developer & IT Member at Enactus CIC</li>
+                    <li>✓ Frontend Developer &amp; IT Member at Enactus CIC</li>
                   </ul>
                 </div>
               </div>

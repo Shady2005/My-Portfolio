@@ -62,6 +62,21 @@ export const CertificationsSection = () => {
                 <p className="small text-muted mb-0">
                   {selectedCert.description}
                 </p>
+                {selectedCert.topics && (
+                  <div className="mt-3 pt-2" style={{ borderTop: '1px dashed var(--border-color)' }}>
+                    <p className="small font-mono fw-semibold mb-2" style={{ color: 'var(--accent-cyan)' }}>
+                      <i className="bi bi-patch-check-fill me-1"></i> Key Skills & Topics Learned:
+                    </p>
+                    <ul className="list-unstyled mb-0 ps-1 small">
+                      {selectedCert.topics.map((topic, index) => (
+                        <li key={index} className="mb-2" style={{ lineHeight: '1.45' }}>
+                          <strong style={{ color: 'var(--text-main)' }}>{topic.category}:</strong>{' '}
+                          <span style={{ color: 'var(--text-muted)' }}>{topic.details}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </Modal.Body>
             <Modal.Footer className="border-secondary border-opacity-25 pt-2 d-flex justify-content-between">

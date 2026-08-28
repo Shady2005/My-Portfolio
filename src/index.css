@@ -100,6 +100,14 @@ code, pre, .font-mono {
   color: var(--text-main) !important;
   position: relative;
   transition: color 0.2s ease-in-out;
+  white-space: nowrap !important;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .nav-desktop-gap {
+    gap: 0.75rem !important;
+  }
 }
 
 .nav-link-custom::after {
@@ -107,7 +115,7 @@ code, pre, .font-mono {
   position: absolute;
   width: 0%;
   height: 2px;
-  bottom: 0;
+  bottom: -2px;
   left: 50%;
   background-color: var(--accent-cyan);
   transition: all 0.25s ease-in-out;
@@ -244,7 +252,34 @@ code, pre, .font-mono {
 }
 
 /* Responsive Media Queries */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
+  .navbar-collapse {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-top: 0.85rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .nav-link-custom {
+    padding: 0.65rem 1rem !important;
+    border-radius: 8px;
+    display: block;
+    width: 100%;
+  }
+
+  .nav-link-custom:hover,
+  .nav-link-custom.active {
+    background-color: var(--bg-surface);
+  }
+
+  .nav-link-custom::after {
+    display: none;
+  }
+
   .section-wrapper {
     padding: 3.5rem 0;
   }

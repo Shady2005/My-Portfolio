@@ -7,7 +7,7 @@ export const ProjectCard = memo(({ project }) => {
       <div>
         <div className="d-flex align-items-center justify-content-between mb-3">
           <span className="font-mono text-info small">
-            <i className="bi bi-folder2-open me-2" aria-hidden="true"></i>Backend System
+            <i className="bi bi-folder2-open me-2" aria-hidden="true"></i>Web Application
           </span>
           {project.featured && (
             <span className="badge bg-info bg-opacity-10 text-info border border-info font-mono" style={{ fontSize: '0.7rem' }}>

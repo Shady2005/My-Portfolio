@@ -1,14 +1,14 @@
 # Portfolio Website — Master Plan
 **Owner:** Shady Hawwary
-**Role:** Backend Developer
-**Objective:** Showcase backend expertise through a clean, modern, secure frontend — featuring projects, certifications, and a contact form.
+**Role:** Frontend Developer
+**Objective:** Showcase frontend web development expertise through a clean, modern, responsive portfolio website — featuring projects, certifications, and an interactive contact form.
 
 ---
 
 ## Tech Stack (Finalized)
 - **Framework:** React (Vite)
 - **Styling:** Bootstrap 5 via `react-bootstrap` (npm install, not CDN — avoids jQuery/DOM conflicts with React's virtual DOM)
-- **Contact form backend:** EmailJS integration (structure built to accept Service ID / Template ID / Public Key)
+- **Contact form backend:** EmailJS / Formspree integration targeting `shadyhawwary17@gmail.com`
 - **Dark mode:** Included — toggle in navbar, React state-managed (localStorage persistence flagged as optional in Phase 3)
 
 ---
@@ -16,7 +16,7 @@
 ## Key Sections & Specifications
 
 ### 1. Hero / About Me
-- Modern bio and summary as a Backend Developer
+- Modern bio and summary as a Frontend Developer
 - Styled placeholder for professional photo
 - Social icons (LinkedIn, GitHub, WhatsApp) — all `target="_blank" rel="noopener noreferrer"`
 

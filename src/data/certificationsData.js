@@ -1,5 +1,28 @@
 export const certificationsData = [
   {
+    id: "summit-network-internship-2026",
+    title: "Network Internship 2026 (120 Training Hours)",
+    company: "Summit Technology Solutions",
+    date: "August 2, 2026 – August 31, 2026",
+    description: "Hands-on intensive network engineering training covering switching infrastructure, routing protocol deployment, and enterprise wireless networks.",
+    type: "experience",
+    image: "/summit2026_network.jpeg",
+    topics: [
+      {
+        category: "Switching Fundamentals",
+        details: "VLAN Trunking, Inter-VLAN Routing, Spanning Tree (STP), EtherChannel, Stacking, Cisco & Aruba HPE Deep Devices."
+      },
+      {
+        category: "Routing & Switching Fundamentals",
+        details: "Static Routing, Dynamic Routing, OSPF Protocol."
+      },
+      {
+        category: "Wireless Fundamentals",
+        details: "Access Points (AP Types), Roaming, Wireless Controllers, Wireless Security & Planning."
+      }
+    ]
+  },
+  {
     id: "ccna-intro-networks",
     title: "CCNA: Introduction to Networks",
     issuer: "Cisco Networking Academy",

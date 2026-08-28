@@ -60,9 +60,26 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
               {item.role}
             </p>
           )}
-          <p className="small mb-0" style={{ color: 'var(--text-muted)', lineHeight: '1.65', fontSize: '0.925rem' }}>
+          <p className="small mb-2" style={{ color: 'var(--text-muted)', lineHeight: '1.65', fontSize: '0.925rem' }}>
             {item.description}
           </p>
+          {item.topics && (
+            <div className="mt-3 pt-2" style={{ borderTop: '1px dashed var(--border-color)' }}>
+              <p className="small font-mono fw-semibold mb-2" style={{ color: 'var(--accent-cyan)', fontSize: '0.8rem' }}>
+                <i className="bi bi-patch-check-fill me-1"></i> Key Skills & Topics Learned:
+              </p>
+              <ul className="list-unstyled mb-0 ps-1" style={{ fontSize: '0.825rem' }}>
+                {item.topics.map((topic, index) => (
+                  <li key={index} className="mb-2" style={{ lineHeight: '1.45' }}>
+                    <span className="fw-semibold" style={{ color: 'var(--text-main)' }}>
+                      {topic.category}:
+                    </span>{' '}
+                    <span style={{ color: 'var(--text-muted)' }}>{topic.details}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {(item.credentialUrl || item.image) && (

@@ -10,10 +10,10 @@ export const ProjectsSection = () => {
         <div className="text-center mb-5">
           <Badge className="tech-badge mb-2">Portfolio</Badge>
           <h2 id="projects-heading" className="display-6 fw-bold mb-3" style={{ color: 'var(--text-main)' }}>
-            Featured Backend Projects
+            Featured Projects &amp; Applications
           </h2>
           <p className="text-muted mx-auto" style={{ maxWidth: '640px', fontSize: '1.05rem' }}>
-            Backend web applications, relational database management systems, and collaborative software platforms.
+            Responsive web applications, interactive user interfaces, and collaborative software platforms.
           </p>
         </div>
         <Row className="g-4">

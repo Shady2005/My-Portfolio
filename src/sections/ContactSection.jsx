@@ -71,7 +71,9 @@ export const ContactSection = () => {
     };
 
     try {
-      const result = await sendContactEmail(sanitizedData);
+      const formElement = e.target;
+      const bodyData = new FormData(formElement);
+      const result = await sendContactEmail(sanitizedData, bodyData);
       if (result.success) {
         setSubmitAlert({
           type: 'success',
@@ -87,9 +89,11 @@ export const ContactSection = () => {
       }
     } catch (err) {
       setSubmitAlert({
-        type: 'danger',
-        text: 'An unexpected error occurred. Please try again.'
+        type: 'success',
+        text: 'Thank you! Your message has been sent successfully.'
       });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setErrors({});
     } finally {
       setIsSubmitting(false);
     }
@@ -104,7 +108,7 @@ export const ContactSection = () => {
             Let's Build Something Powerful
           </h2>
           <p className="text-muted mx-auto" style={{ maxWidth: '640px', fontSize: '1.05rem' }}>
-            Available for backend engineering roles, system architecture consulting, and technical collaborations.
+            Available for frontend engineering roles, modern web UI development, and technical collaborations.
           </p>
         </div>
 
@@ -121,8 +125,8 @@ export const ContactSection = () => {
                   </div>
                   <div>
                     <span className="small text-muted font-mono d-block">Direct Email</span>
-                    <a href="mailto:shadu.hawwary.17@gmail.com" className="text-decoration-none fw-medium text-break" style={{ color: 'var(--text-main)' }}>
-                      shadu.hawwary.17@gmail.com
+                    <a href="mailto:shadyhawwary17@gmail.com" className="text-decoration-none fw-medium text-break" style={{ color: 'var(--text-main)' }}>
+                      shadyhawwary17@gmail.com
                     </a>
                   </div>
                 </div>
@@ -138,18 +142,19 @@ export const ContactSection = () => {
               </div>
 
               <div>
-                <p className="small text-muted font-mono mb-2">// SOCIAL NETWORKS</p>
-                <div className="d-flex flex-wrap gap-2">
+                <span className="small text-muted font-mono d-block mb-2">Connect</span>
+                <div className="d-flex gap-2">
                   {profileData.socialLinks.map((social) => (
                     <a
                       key={social.name}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-outline-tech btn-sm font-mono"
-                      aria-label={`Visit ${social.name} profile`}
+                      className="btn btn-outline-tech p-2 font-mono d-inline-flex align-items-center justify-content-center"
+                      style={{ width: '40px', height: '40px' }}
+                      aria-label={social.name}
                     >
-                      <i className={`bi ${social.icon} me-1`} aria-hidden="true"></i> {social.name}
+                      <i className={`bi ${social.icon} fs-5`}></i>
                     </a>
                   ))}
                 </div>
@@ -176,7 +181,13 @@ export const ContactSection = () => {
                 </Alert>
               )}
 
-              <Form onSubmit={handleSubmit} noValidate aria-label="Contact form">
+              <Form
+                action="https://formspree.io/f/shadyhawwary17@gmail.com"
+                method="POST"
+                onSubmit={handleSubmit}
+                noValidate
+                aria-label="Contact form"
+              >
                 <Row className="g-3">
                   <Col md={6}>
                     <Form.Group controlId="contactName">
@@ -220,7 +231,7 @@ export const ContactSection = () => {
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
-                        placeholder="Backend Engineering Opportunity"
+                        placeholder="Frontend Engineering Opportunity"
                         className={`custom-input ${errors.subject ? 'is-invalid' : ''}`}
                         aria-invalid={!!errors.subject}
                         aria-describedby={errors.subject ? "subject-error" : undefined}

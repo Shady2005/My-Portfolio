@@ -1,10 +1,10 @@
 export const profileData = {
   name: "Shady Hawwary Hassan Alhawwary",
-  title: "Backend Developer & Business Technology Student",
+  title: "Frontend Developer & Business Technology Student",
   age: "21 Years Old",
   education: "Senior (4th Year) Student at Canadian International College (CIC) - Business Technology Major (70% Computer Science / 30% Business)",
-  tagline: "Building scalable, resilient backend services, relational database architecture, and business technology solutions.",
-  bio: `I am a 21-year-old Backend Developer & Senior (4th Year) Student at Canadian International College (CIC), majoring in Business Technology (70% Computer Science / 30% Business). Passionate about building scalable server-side systems, optimizing relational database architectures, and integrating software with business tech solutions. Focused on clean code, security best practices, and efficient API design.`,
+  tagline: "Building modern, responsive frontend web applications, interactive UI components, and business technology solutions.",
+  bio: `I am a 21-year-old Frontend Developer & Senior (4th Year) Student at Canadian International College (CIC), majoring in Business Technology (70% Computer Science / 30% Business). Passionate about building modern, intuitive client-side applications, responsive UI components, and integrating software with business tech solutions. Focused on clean code, UI design best practices, and seamless user experiences.`,
   socialLinks: [
     {
       name: "GitHub",
@@ -23,18 +23,18 @@ export const profileData = {
     },
     {
       name: "Email",
-      url: "mailto:shadu.hawwary.17@gmail.com",
+      url: "mailto:shadyhawwary17@gmail.com",
       icon: "bi-envelope-fill"
     }
   ],
   coreSkills: [
-    "PHP & Laravel",
-    "MySQL & Database Design",
-    "RESTful API Development",
-    "Data Tracking & Schema Optimization",
+    "React & Modern JavaScript (ES6+)",
+    "HTML5 & CSS3 Architecture",
+    "Responsive & Mobile-First Web Design",
+    "Bootstrap & UI Components",
+    "PHP & Full Stack Web Development",
+    "MySQL & Database Integration",
     "Networking & CCNA Routing",
-    "Client-Side Web Technologies",
-    "SQL & Stored Procedures",
-    "Business Technology & Architecture"
+    "Business Technology & Web Solutions"
   ]
 };

@@ -9,6 +9,7 @@ export const HeaderNav = () => {
   });
 
   const [activeSection, setActiveSection] = useState('hero');
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -45,11 +46,17 @@ export const HeaderNav = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const handleNavClick = () => {
+    setExpanded(false);
+  };
+
   return (
     <Navbar
-      expand="lg"
+      expand="md"
+      expanded={expanded}
+      onToggle={(nextExpanded) => setExpanded(nextExpanded)}
       fixed="top"
-      className="py-3"
+      className="py-2"
       style={{
         backgroundColor: 'var(--nav-bg)',
         backdropFilter: 'blur(16px)',
@@ -58,58 +65,87 @@ export const HeaderNav = () => {
         transition: 'background-color 0.3s ease, border-color 0.3s ease'
       }}
     >
-      <Container>
-        <Navbar.Brand href="#hero" className="fw-bold fs-4 font-mono d-flex align-items-center gap-2" style={{ color: 'var(--text-main)' }}>
+      <Container className="d-flex align-items-center justify-content-between">
+        <Navbar.Brand
+          href="#hero"
+          onClick={handleNavClick}
+          className="fw-bold fs-5 font-mono d-flex align-items-center gap-1.5 text-nowrap my-0 py-0"
+          style={{ color: 'var(--text-main)' }}
+        >
           <span className="text-info">&lt;</span>ShadyHawwary <span className="text-info">/&gt;</span>
         </Navbar.Brand>
-        <Navbar.Toggle aria-controls="main-navbar-nav" className="border-0 shadow-none text-light" />
+
+        <Navbar.Toggle
+          aria-controls="main-navbar-nav"
+          className="border-0 shadow-none p-0 text-light focus-ring ms-auto"
+          aria-label="Toggle navigation menu"
+        >
+          <div
+            className="d-flex align-items-center justify-content-center px-2 py-1 rounded-3"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              border: '1px solid var(--border-color)'
+            }}
+          >
+            <i className={`bi ${expanded ? 'bi-x-lg' : 'bi-list'} fs-3`} style={{ color: 'var(--accent-cyan)' }}></i>
+          </div>
+        </Navbar.Toggle>
+
         <Navbar.Collapse id="main-navbar-nav">
-          <Nav className="ms-auto align-items-center gap-3">
+          <Nav className="ms-auto align-items-center nav-desktop-gap pt-3 pt-md-0">
             <Nav.Link
               href="#hero"
-              className={`nav-link-custom px-2 fw-medium ${activeSection === 'hero' ? 'active text-info' : ''}`}
+              onClick={handleNavClick}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'hero' ? 'active text-info' : ''}`}
             >
               About
             </Nav.Link>
             <Nav.Link
               href="#projects"
-              className={`nav-link-custom px-2 fw-medium ${activeSection === 'projects' ? 'active text-info' : ''}`}
+              onClick={handleNavClick}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'projects' ? 'active text-info' : ''}`}
             >
               Projects
             </Nav.Link>
             <Nav.Link
               href="#certifications"
-              className={`nav-link-custom px-2 fw-medium ${activeSection === 'certifications' ? 'active text-info' : ''}`}
+              onClick={handleNavClick}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'certifications' ? 'active text-info' : ''}`}
             >
-              Credentials
+              Credentials &amp; Experience
             </Nav.Link>
             <Nav.Link
               href="#resume"
-              className={`nav-link-custom px-2 fw-medium ${activeSection === 'resume' ? 'active text-info' : ''}`}
+              onClick={handleNavClick}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'resume' ? 'active text-info' : ''}`}
             >
               Resume / CV
             </Nav.Link>
             <Nav.Link
               href="#contact"
-              className={`nav-link-custom px-2 fw-medium ${activeSection === 'contact' ? 'active text-info' : ''}`}
+              onClick={handleNavClick}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'contact' ? 'active text-info' : ''}`}
             >
               Contact
             </Nav.Link>
             <Button
               variant="outline-tech"
               size="sm"
-              onClick={toggleTheme}
-              className="font-mono ms-lg-2 d-flex align-items-center gap-2"
+              onClick={() => {
+                toggleTheme();
+                handleNavClick();
+              }}
+              className="font-mono text-nowrap d-inline-flex align-items-center justify-content-center gap-1.5 w-100 w-md-auto mt-2 mt-md-0 py-1.5 px-2.5"
+              style={{ fontSize: '0.825rem' }}
               aria-label="Toggle Theme"
             >
-
               {theme === 'dark' ? (
                 <>
-                  <i className="bi bi-sun-fill text-warning"></i> Light
+                  <i className="bi bi-sun-fill text-warning"></i> Light Mode
                 </>
               ) : (
                 <>
-                  <i className="bi bi-moon-stars-fill text-info"></i> Dark
+                  <i className="bi bi-moon-stars-fill text-info"></i> Dark Mode
                 </>
               )}
             </Button>
@@ -119,3 +155,4 @@ export const HeaderNav = () => {
     </Navbar>
   );
 };
+

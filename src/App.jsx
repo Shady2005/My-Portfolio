@@ -2,6 +2,14 @@ import React, { lazy, Suspense } from 'react';
 import { Spinner } from 'react-bootstrap';
 import { HeaderNav } from './components/HeaderNav';
 import { FooterShell } from './components/FooterShell';
+import { MaintenanceScreen } from './components/MaintenanceScreen';
+
+/**
+ * Maintenance Mode Configuration:
+ * - Set to `true` to place the website under maintenance mode (displays modern full-screen overlay, hides all sections & navigation).
+ * - Set to `false` to restore the active portfolio view.
+ */
+const IS_MAINTENANCE_MODE = true;
 
 // Code-split section components for optimal performance
 const HeroSection = lazy(() => import('./sections/HeroSection').then((m) => ({ default: m.HeroSection })));
@@ -19,6 +27,11 @@ const SectionLoader = () => (
 );
 
 export function App() {
+  // If Maintenance Mode is active, overlay and replace entire view with MaintenanceScreen
+  if (IS_MAINTENANCE_MODE) {
+    return <MaintenanceScreen />;
+  }
+
   return (
     <div className="bg-primary text-light min-vh-100 d-flex flex-column" style={{ backgroundColor: 'var(--bg-primary)' }}>
       <HeaderNav />
@@ -37,4 +50,3 @@ export function App() {
 }
 
 export default App;
-

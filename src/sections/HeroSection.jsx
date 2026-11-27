@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Container, Row, Col, Badge } from 'react-bootstrap';
+import { Container, Row, Col } from 'react-bootstrap';
 import { profileData } from '../data/profileData';
 import { CvModal } from '../components/CvModal';
 
@@ -7,152 +7,160 @@ export const HeroSection = () => {
   const [showCvModal, setShowCvModal] = useState(false);
 
   return (
-    <section id="hero" className="section-wrapper pt-5 mt-4 d-flex align-items-center" style={{ minHeight: '88vh' }} role="region" aria-labelledby="hero-heading">
+    <section id="hero" className="hero-section" role="region" aria-labelledby="hero-heading">
       <Container>
-        <Row className="align-items-center gy-5">
-          <Col lg={7}>
-            <div className="mb-3">
-              <Badge className="tech-badge px-3 py-2">
-                <i className="bi bi-cpu-fill me-2" aria-hidden="true"></i>
-                <span className="d-md-none">Frontend Developer</span>
-                <span className="d-none d-md-inline">{profileData.title}</span>
-              </Badge>
-            </div>
-            <h1 id="hero-heading" className="display-4 fw-extrabold mb-3" style={{ color: 'var(--text-main)' }}>
-              Engineering Modern Frontend &amp; <span className="gradient-text">Business Tech Systems</span>
-            </h1>
-            <p className="lead mb-4 pe-lg-3" style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.7' }}>
-              {profileData.bio}
-            </p>
+        <Row className="align-items-center gy-5 gx-lg-5">
+          {/* Left Column: Role Badge, Main Headline, Focused Technical Brief & CTAs */}
+          <Col lg={6} className="text-center text-lg-start">
+            <div className="hero-left-content mx-auto mx-lg-0">
+              <div className="mb-3">
+                <span className="hero-role-badge">
+                  <i className="bi bi-code-slash" aria-hidden="true"></i>
+                  <span>Frontend &amp; Full-Stack Developer</span>
+                </span>
+              </div>
 
-            {/* Personal Details Highlight Box */}
-            <div className="p-3 mb-4 rounded-3" style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
-              <Row className="g-3 align-items-center">
-                <Col sm={4} className="d-flex align-items-center gap-2">
-                  <div className="rounded p-2 text-info" style={{ backgroundColor: 'var(--bg-surface)' }}>
-                    <i className="bi bi-person-lines-fill fs-5" aria-hidden="true"></i>
-                  </div>
-                  <div>
-                    <span className="d-block font-mono text-muted" style={{ fontSize: '0.75rem', letterSpacing: '0.5px' }}>AGE</span>
-                    <strong style={{ color: 'var(--text-main)', fontSize: '0.95rem' }}>{profileData.age}</strong>
-                  </div>
-                </Col>
-                <Col sm={8} className="d-flex align-items-center gap-2 border-start-sm">
-                  <div className="rounded p-2 text-info" style={{ backgroundColor: 'var(--bg-surface)' }}>
-                    <i className="bi bi-mortarboard-fill fs-5" aria-hidden="true"></i>
-                  </div>
-                  <div>
-                    <span className="d-block font-mono text-muted" style={{ fontSize: '0.75rem', letterSpacing: '0.5px' }}>EDUCATION</span>
-                    <strong style={{ color: 'var(--text-main)', fontSize: '0.85rem', lineHeight: '1.4' }} className="d-block">
-                      {profileData.education}
-                    </strong>
-                  </div>
-                </Col>
-              </Row>
-            </div>
+              <h1 id="hero-heading" className="hero-headline mb-3">
+                Shady <span className="hero-headline-accent">Hawwary</span>
+              </h1>
 
-            {/* Core Skills Badges */}
-            <div className="mb-4">
-              <p className="small text-muted font-mono mb-2">// CORE TECHNICAL STACK</p>
-              <div className="d-flex flex-wrap gap-2">
-                {profileData.coreSkills.map((skill) => (
-                  <span key={skill} className="tech-badge" style={{ fontSize: '0.8rem' }}>
-                    {skill}
-                  </span>
+              <p className="hero-brief mb-4 mx-auto mx-lg-0">
+                <strong>Frontend &amp; Full-Stack Developer</strong> specializing in building modern,
+                responsive web interfaces and scalable server-side systems using{' '}
+                <strong>React, PHP, Laravel, MySQL, and Networking</strong>. Focused on clean
+                architecture, high performance, and polished user experiences.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3 mb-4">
+                <a
+                  href="/Shady_Hawwary_CV.pdf"
+                  download="Shady_Hawwary_CV.pdf"
+                  className="btn btn-navy font-mono d-inline-flex align-items-center gap-2"
+                  aria-label="Download Shady Hawwary CV PDF"
+                >
+                  <i className="bi bi-download" aria-hidden="true"></i>
+                  <span>Download CV</span>
+                </a>
+                <a
+                  href="#projects"
+                  className="btn btn-outline-navy font-mono d-inline-flex align-items-center gap-2"
+                  aria-label="Navigate to Projects section"
+                >
+                  <span>View Projects</span>
+                  <i className="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-outline-navy font-mono d-inline-flex align-items-center gap-2"
+                  onClick={() => setShowCvModal(true)}
+                  aria-label="Preview Shady Hawwary CV in modal"
+                >
+                  <i className="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
+                  <span>Preview CV</span>
+                </button>
+              </div>
+
+              {/* Social Links */}
+              <div className="d-flex align-items-center justify-content-center justify-content-lg-start flex-wrap gap-2 pt-1">
+                <span className="small font-mono text-muted me-2">Connect:</span>
+                {profileData.socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-icon-btn"
+                    aria-label={`Visit ${profileData.name} on ${social.name}`}
+                    title={social.name}
+                  >
+                    <i className={`bi ${social.icon}`} aria-hidden="true"></i>
+                  </a>
                 ))}
               </div>
             </div>
-
-            {/* CTA Buttons with Prominent CV Action */}
-            <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
-              <a
-                href="/Shady_Hawwary_CV.pdf"
-                download="Shady_Hawwary_CV.pdf"
-                className="btn btn-cyan font-mono d-inline-flex align-items-center gap-2"
-                aria-label="Download Shady Hawwary CV PDF"
-              >
-                <i className="bi bi-download fs-5" aria-hidden="true"></i> Download CV
-              </a>
-              <button
-                type="button"
-                className="btn btn-outline-tech font-mono d-inline-flex align-items-center gap-2"
-                onClick={() => setShowCvModal(true)}
-                aria-label="Preview Shady Hawwary CV in modal"
-              >
-                <i className="bi bi-file-earmark-pdf-fill text-danger fs-5" aria-hidden="true"></i> Preview CV
-              </button>
-              <a href="#projects" className="btn btn-outline-tech font-mono" aria-label="Navigate to Projects section">
-                Projects <i className="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-              </a>
-            </div>
-
-            {/* Social Icons */}
-            <div className="d-flex align-items-center gap-3 pt-2">
-              <span className="small text-muted font-mono me-2">Connect:</span>
-              {profileData.socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-decoration-none fs-4 px-1"
-                  aria-label={`Visit ${profileData.name} on ${social.name}`}
-                  title={social.name}
-                  style={{ color: 'var(--text-muted)', transition: 'color 0.2s ease' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-cyan)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
-                >
-                  <i className={`bi ${social.icon}`} aria-hidden="true"></i>
-                </a>
-              ))}
-            </div>
           </Col>
 
-          {/* Photo / Terminal Frame */}
-          <Col lg={5} className="text-center">
-            <div className="tech-card p-3 mx-auto shadow-lg" style={{ width: '100%', maxWidth: '420px', borderRadius: '16px' }}>
-              <div className="d-flex align-items-center justify-content-between px-2 pb-2 mb-3 border-bottom border-secondary">
-                <div className="d-flex gap-1">
-                  <span className="rounded-circle bg-danger d-inline-block" style={{ width: '10px', height: '10px' }}></span>
-                  <span className="rounded-circle bg-warning d-inline-block" style={{ width: '10px', height: '10px' }}></span>
-                  <span className="rounded-circle bg-success d-inline-block" style={{ width: '10px', height: '10px' }}></span>
+          {/* Right Column: Sleek Compact Terminal Window with Integrated Profile Photo */}
+          <Col lg={6}>
+            <div className="hero-terminal-window mx-auto" aria-label="Developer Profile Terminal">
+              <div className="hero-terminal-header">
+                <div className="terminal-dots" aria-hidden="true">
+                  <span className="terminal-dot terminal-dot-red"></span>
+                  <span className="terminal-dot terminal-dot-amber"></span>
+                  <span className="terminal-dot terminal-dot-green"></span>
                 </div>
-                <span className="small font-mono text-muted" style={{ fontSize: '0.75rem' }}>shady_hawwary.py</span>
+                <span className="font-mono hero-terminal-title fw-semibold">
+                  shady_alhawwary.sh
+                </span>
+                <span className="font-mono hero-terminal-badge">
+                  zsh
+                </span>
               </div>
 
-              <div
-                className="rounded-3 p-4 text-start font-mono d-flex flex-column justify-content-between"
-                style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-color)', minHeight: '340px' }}
-              >
-                <div>
-                  <p className="mb-2" style={{ color: 'var(--accent-cyan)', fontWeight: '600' }}>class FrontendDeveloper:</p>
-                  <p className="ps-3 mb-1 small" style={{ color: 'var(--text-main)' }}>
-                    <span style={{ color: 'var(--accent-blue)' }}>name</span> = <span style={{ color: 'var(--accent-emerald)' }}>"{profileData.name}"</span>
-                  </p>
-                  <p className="ps-3 mb-1 small" style={{ color: 'var(--text-main)' }}>
-                    <span style={{ color: 'var(--accent-blue)' }}>age</span> = <span style={{ color: 'var(--accent-cyan)' }}>21</span>
-                  </p>
-                  <p className="ps-3 mb-1 small" style={{ color: 'var(--text-main)' }}>
-                    <span style={{ color: 'var(--accent-blue)' }}>status</span> = <span style={{ color: 'var(--accent-cyan)' }}>"Senior 4th Year Student"</span>
-                  </p>
-                  <p className="ps-3 mb-1 small" style={{ color: 'var(--text-main)' }}>
-                    <span style={{ color: 'var(--accent-blue)' }}>college</span> = <span style={{ color: 'var(--accent-emerald)' }}>"CIC (70% CS / 30% Biz)"</span>
-                  </p>
-                  <p className="ps-3 mb-1 small" style={{ color: 'var(--text-main)' }}>
-                    <span style={{ color: 'var(--accent-blue)' }}>focus</span> = [<span style={{ color: 'var(--accent-emerald)' }}>"React/JS"</span>, <span style={{ color: 'var(--accent-emerald)' }}>"HTML/CSS"</span>, <span style={{ color: 'var(--accent-emerald)' }}>"Responsive UI"</span>]
-                  </p>
+              <div className="hero-terminal-body">
+                {/* Integrated Profile Photo & Terminal Command Bar */}
+                <div className="terminal-profile-bar">
+                  <div className="terminal-avatar-wrap">
+                    <img
+                      src="/My Photo.jpeg"
+                      alt={profileData.name}
+                      width="72"
+                      height="72"
+                      className="terminal-avatar"
+                    />
+                    <span className="terminal-status-dot" aria-hidden="true" title="Available"></span>
+                  </div>
+                  <div className="terminal-profile-meta">
+                    <div className="terminal-command-inline">
+                      <span className="terminal-prompt-symbol" aria-hidden="true">$</span>
+                      <span className="terminal-cmd">whoami</span>
+                      <span className="terminal-flag">--profile</span>
+                    </div>
+                    <div className="terminal-path-label">
+                      shady@alhawwary:~/portfolio
+                    </div>
+                  </div>
                 </div>
-                <div className="text-center mt-3 pt-3 border-top border-secondary">
-                  <img
-                    src="/My Photo.jpeg"
-                    alt={profileData.name}
-                    className="profile-hero-img mb-2"
-                  />
-                  <div>
-                    <span className="badge font-mono px-3 py-1" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-main)', border: '1px solid var(--border-color)', fontSize: '0.75rem' }}>
+
+                {/* Structured Full Profile Details */}
+                <div className="terminal-grid">
+                  <div className="terminal-entry">
+                    <span className="terminal-key">&gt; Name:</span>
+                    <span className="terminal-val terminal-val-highlight">
                       {profileData.name}
                     </span>
                   </div>
+
+                  <div className="terminal-entry">
+                    <span className="terminal-key">&gt; Age:</span>
+                    <span className="terminal-val">{profileData.age}</span>
+                  </div>
+
+                  <div className="terminal-entry">
+                    <span className="terminal-key">&gt; Education:</span>
+                    <span className="terminal-val">{profileData.education}</span>
+                  </div>
+
+                  <div className="terminal-entry">
+                    <span className="terminal-key">&gt; Role &amp; Stack:</span>
+                    <div className="terminal-val">
+                      <span>{profileData.roleSpecialization}</span>
+                      <div className="terminal-stack-pills" aria-label="Core Technologies">
+                        {profileData.stack.map((tech) => (
+                          <span key={tech} className="terminal-stack-pill">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="terminal-footer-prompt" aria-hidden="true">
+                  <span className="terminal-prompt-symbol">$</span>
+                  <span>ready_to_build</span>
+                  <span className="terminal-cursor"></span>
                 </div>
               </div>
             </div>
@@ -165,4 +173,3 @@ export const HeroSection = () => {
     </section>
   );
 };
-

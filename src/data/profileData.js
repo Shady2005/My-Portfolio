@@ -1,10 +1,11 @@
 export const profileData = {
   name: "Shady Hawwary Hassan Alhawwary",
-  title: "Frontend Developer & Business Technology Student",
-  age: "21 Years Old",
-  education: "Senior (4th Year) Student at Canadian International College (CIC) - Business Technology Major (70% Computer Science / 30% Business)",
-  tagline: "Building modern, responsive frontend web applications, interactive UI components, and business technology solutions.",
-  bio: `I am a 21-year-old Frontend Developer & Senior (4th Year) Student at Canadian International College (CIC), majoring in Business Technology (70% Computer Science / 30% Business). Passionate about building modern, intuitive client-side applications, responsive UI components, and integrating software with business tech solutions. Focused on clean code, UI design best practices, and seamless user experiences.`,
+  title: "Full-Stack / Frontend & Backend Developer",
+  age: 21,
+  education: "Senior (4th Year) Student at Canadian International College (CIC) - Business Technology Major (70% CS / 30% Business)",
+  roleSpecialization: "Full-Stack / Frontend & Backend Developer (PHP, Laravel, React, MySQL, Networking)",
+  stack: ["PHP", "Laravel", "React", "MySQL", "Networking"],
+  tagline: "Building modern full-stack web applications, responsive user interfaces, relational databases, and resilient network solutions.",
   socialLinks: [
     {
       name: "GitHub",
@@ -26,15 +27,5 @@ export const profileData = {
       url: "mailto:shadyhawwary17@gmail.com",
       icon: "bi-envelope-fill"
     }
-  ],
-  coreSkills: [
-    "React & Modern JavaScript (ES6+)",
-    "HTML5 & CSS3 Architecture",
-    "Responsive & Mobile-First Web Design",
-    "Bootstrap & UI Components",
-    "PHP & Full Stack Web Development",
-    "MySQL & Database Integration",
-    "Networking & CCNA Routing",
-    "Business Technology & Web Solutions"
   ]
 };

@@ -1,5 +1,24 @@
 export const certificationsData = [
   {
+    id: "enactus-vice-head-it",
+    title: "Vice Head of IT – Enactus CIC",
+    company: "Enactus CIC – El Sheikh Zayed",
+    role: "Vice Head of IT",
+    description: "Awarded a Certificate of Appreciation for serving as Vice Head of IT, leading technical initiatives and supporting entrepreneurial student projects.",
+    type: "experience",
+    image: "/enactus_vice_head.jpeg"
+  },
+  {
+    id: "cairo-uni-training-2026",
+    title: "IT, PR Trainee & Programming/Database Instructor",
+    company: "Cairo University – Faculty of Graduate Studies for Statistical Research",
+    role: "IT & PR Trainee • Programming & Database Instructor",
+    date: "June 10, 2026 – August 30, 2026",
+    description: "Completed the \"Practical and Volunteer Training Program for Community Service\". Worked across the IT and Public Relations teams, and served as an Instructor teaching Programming and Database courses to university students.",
+    type: "experience",
+    image: "/cairo_uni_training.jpeg"
+  },
+  {
     id: "summit-network-internship-2026",
     title: "Network Internship 2026 (120 Training Hours)",
     company: "Summit Technology Solutions",
@@ -69,4 +88,3 @@ export const certificationsData = [
     image: "/enactus.jpg"
   }
 ];
-

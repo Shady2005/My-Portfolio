@@ -3,14 +3,14 @@ import { Card } from 'react-bootstrap';
 
 export const ProjectCard = memo(({ project }) => {
   return (
-    <Card className="tech-card border-0 h-100 p-4 d-flex flex-column justify-content-between">
+    <Card className="tech-card h-100 p-4 d-flex flex-column justify-content-between">
       <div>
-        <div className="d-flex align-items-center justify-content-between mb-3">
-          <span className="font-mono text-info small">
+        <div className="d-flex align-items-center justify-content-between mb-3 gap-2">
+          <span className="font-mono small fw-semibold text-navy-accent">
             <i className="bi bi-folder2-open me-2" aria-hidden="true"></i>Web Application
           </span>
           {project.featured && (
-            <span className="badge bg-info bg-opacity-10 text-info border border-info font-mono" style={{ fontSize: '0.7rem' }}>
+            <span className="tech-badge py-1 px-2" style={{ fontSize: '0.7rem' }}>
               Featured
             </span>
           )}
@@ -26,16 +26,7 @@ export const ProjectCard = memo(({ project }) => {
       <div>
         <div className="d-flex flex-wrap gap-1 mb-4">
           {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="badge font-mono px-2 py-1"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--accent-cyan)',
-                border: '1px solid var(--border-color)',
-                fontSize: '0.75rem'
-              }}
-            >
+            <span key={tag} className="tech-badge-soft">
               {tag}
             </span>
           ))}
@@ -46,7 +37,7 @@ export const ProjectCard = memo(({ project }) => {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-cyan btn-sm w-100 text-center d-flex align-items-center justify-content-center gap-2 font-mono py-2"
+            className="btn btn-navy btn-sm w-100 text-center d-flex align-items-center justify-content-center gap-2 font-mono py-2"
             aria-label={`View source code for ${project.title} on GitHub`}
           >
             <i className="bi bi-github fs-6" aria-hidden="true"></i> View Code

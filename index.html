@@ -2,15 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('shady_portfolio_theme');
+        } catch (e) {}
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (stored === 'light' || stored === 'dark') {
+          if (meta) meta.content = stored;
+          document.documentElement.setAttribute('data-theme', stored);
+        } else {
+          if (meta) meta.content = 'light dark';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shady Hawwary Hassan Alhawwary | Frontend Developer &amp; Business Technology Student</title>
-    <meta name="description" content="Official Portfolio of Shady Hawwary Hassan Alhawwary - Frontend Developer &amp; Business Technology Student specializing in React, JavaScript, HTML, CSS, and modern web application development." />
-    
+    <title>Shady Hawwary Hassan Alhawwary | Full-Stack Developer &amp; Business Technology Student</title>
+    <meta name="description" content="Official Portfolio of Shady Hawwary Hassan Alhawwary - Full-Stack / Frontend &amp; Backend Developer (PHP, Laravel, React, MySQL, Networking) &amp; Senior Business Technology Student at CIC." />
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

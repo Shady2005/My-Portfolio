@@ -14,10 +14,10 @@ export const CertificationsSection = () => {
         <div className="text-center mb-5">
           <Badge className="tech-badge mb-2">Qualifications</Badge>
           <h2 id="certifications-heading" className="display-6 fw-bold mb-3" style={{ color: 'var(--text-main)' }}>
-            Certifications & Experience
+            Certifications &amp; Experience
           </h2>
-          <p className="text-muted mx-auto" style={{ maxWidth: '640px', fontSize: '1.05rem' }}>
-            Official networking credentials, full-stack PHP web development certifications, student activity leadership, and professional database management internships.
+          <p className="text-muted mx-auto" style={{ maxWidth: '660px', fontSize: '1.05rem' }}>
+            Technical leadership, university instruction, networking credentials, full-stack PHP &amp; Laravel certifications, and enterprise database &amp; network internships.
           </p>
         </div>
         <Row className="g-4 justify-content-center">
@@ -29,7 +29,7 @@ export const CertificationsSection = () => {
         </Row>
       </Container>
 
-      {/* Light Modal / Fullscreen Preview */}
+      {/* Fullscreen Certificate Preview Modal */}
       <Modal
         show={!!selectedCert}
         onHide={handleClose}
@@ -40,7 +40,7 @@ export const CertificationsSection = () => {
       >
         {selectedCert && (
           <>
-            <Modal.Header closeButton className="border-secondary border-opacity-25 pb-2">
+            <Modal.Header closeButton style={{ borderBottom: '1px solid var(--border-color)' }} className="pb-2">
               <Modal.Title id="cert-modal-title" className="h5 fw-bold" style={{ color: 'var(--text-main)' }}>
                 {selectedCert.title}
               </Modal.Title>
@@ -54,18 +54,24 @@ export const CertificationsSection = () => {
                 />
               </div>
               <div className="mt-3 text-start px-2">
-                <p className="small font-mono mb-1 fw-semibold" style={{ color: 'var(--accent-cyan)' }}>
+                <p className="small font-mono mb-1 fw-semibold text-navy-accent">
                   <i className="bi bi-building me-1" aria-hidden="true"></i>
                   {selectedCert.issuer || selectedCert.company}
-                  {selectedCert.role && ` • ${selectedCert.role}`}
+                  {selectedCert.date && ` • ${selectedCert.date}`}
                 </p>
+                {selectedCert.role && (
+                  <p className="small font-mono mb-2" style={{ color: 'var(--text-dim)' }}>
+                    <i className="bi bi-person-badge me-1" aria-hidden="true"></i>
+                    {selectedCert.role}
+                  </p>
+                )}
                 <p className="small text-muted mb-0">
                   {selectedCert.description}
                 </p>
                 {selectedCert.topics && (
                   <div className="mt-3 pt-2" style={{ borderTop: '1px dashed var(--border-color)' }}>
-                    <p className="small font-mono fw-semibold mb-2" style={{ color: 'var(--accent-cyan)' }}>
-                      <i className="bi bi-patch-check-fill me-1"></i> Key Skills & Topics Learned:
+                    <p className="small font-mono fw-semibold mb-2 text-navy-accent">
+                      <i className="bi bi-patch-check-fill me-1" aria-hidden="true"></i> Key Skills &amp; Topics Learned:
                     </p>
                     <ul className="list-unstyled mb-0 ps-1 small">
                       {selectedCert.topics.map((topic, index) => (
@@ -79,16 +85,16 @@ export const CertificationsSection = () => {
                 )}
               </div>
             </Modal.Body>
-            <Modal.Footer className="border-secondary border-opacity-25 pt-2 d-flex justify-content-between">
+            <Modal.Footer style={{ borderTop: '1px solid var(--border-color)' }} className="pt-2 d-flex justify-content-between">
               <a
                 href={selectedCert.image}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-sm btn-outline-tech font-mono d-inline-flex align-items-center gap-1"
+                className="btn btn-sm btn-outline-navy font-mono d-inline-flex align-items-center gap-1"
               >
                 <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open Original Image
               </a>
-              <Button variant="secondary" size="sm" className="font-mono px-3" onClick={handleClose}>
+              <Button variant="navy" size="sm" className="btn-navy font-mono px-3 py-1" onClick={handleClose}>
                 Close
               </Button>
             </Modal.Footer>
@@ -98,4 +104,3 @@ export const CertificationsSection = () => {
     </section>
   );
 };
-

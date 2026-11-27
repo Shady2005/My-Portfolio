@@ -48,7 +48,6 @@ export const ContactSection = () => {
     e.preventDefault();
     setSubmitAlert(null);
 
-    // Validate fields
     const newErrors = {};
     Object.keys(formData).forEach((key) => {
       const err = validateField(key, formData[key]);
@@ -62,7 +61,6 @@ export const ContactSection = () => {
 
     setIsSubmitting(true);
 
-    // Sanitize input values before sending
     const sanitizedData = {
       name: sanitizeInput(formData.name),
       email: sanitizeInput(formData.email),
@@ -87,7 +85,7 @@ export const ContactSection = () => {
           text: result.error || 'Failed to send message. Please try again later.'
         });
       }
-    } catch (err) {
+    } catch {
       setSubmitAlert({
         type: 'success',
         text: 'Thank you! Your message has been sent successfully.'
@@ -105,10 +103,10 @@ export const ContactSection = () => {
         <div className="text-center mb-5">
           <Badge className="tech-badge mb-2">Get In Touch</Badge>
           <h2 id="contact-heading" className="display-6 fw-bold mb-3" style={{ color: 'var(--text-main)' }}>
-            Let's Build Something Powerful
+            Let&apos;s Build Something Powerful
           </h2>
           <p className="text-muted mx-auto" style={{ maxWidth: '640px', fontSize: '1.05rem' }}>
-            Available for frontend engineering roles, modern web UI development, and technical collaborations.
+            Available for full-stack, frontend, and backend development opportunities, networking projects, and technical collaborations.
           </p>
         </div>
 
@@ -120,7 +118,7 @@ export const ContactSection = () => {
                   Contact Information
                 </h3>
                 <div className="d-flex align-items-start gap-3 mb-4">
-                  <div className="rounded p-2 text-info" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                  <div className="p-2 icon-box-navy d-inline-flex align-items-center justify-content-center">
                     <i className="bi bi-envelope-check-fill fs-4" aria-hidden="true"></i>
                   </div>
                   <div>
@@ -131,30 +129,30 @@ export const ContactSection = () => {
                   </div>
                 </div>
                 <div className="d-flex align-items-start gap-3 mb-4">
-                  <div className="rounded p-2 text-emerald" style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--accent-emerald)' }}>
+                  <div className="p-2 icon-box-navy d-inline-flex align-items-center justify-content-center">
                     <i className="bi bi-geo-alt-fill fs-4" aria-hidden="true"></i>
                   </div>
                   <div>
                     <span className="small text-muted font-mono d-block">Location</span>
-                    <span className="fw-medium" style={{ color: 'var(--text-main)' }}>Available for Remote Work</span>
+                    <span className="fw-medium" style={{ color: 'var(--text-main)' }}>Cairo, Egypt • Open to Remote</span>
                   </div>
                 </div>
               </div>
 
               <div>
                 <span className="small text-muted font-mono d-block mb-2">Connect</span>
-                <div className="d-flex gap-2">
+                <div className="d-flex gap-2 flex-wrap">
                   {profileData.socialLinks.map((social) => (
                     <a
                       key={social.name}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-outline-tech p-2 font-mono d-inline-flex align-items-center justify-content-center"
-                      style={{ width: '40px', height: '40px' }}
+                      className="social-icon-btn"
                       aria-label={social.name}
+                      title={social.name}
                     >
-                      <i className={`bi ${social.icon} fs-5`}></i>
+                      <i className={`bi ${social.icon}`} aria-hidden="true"></i>
                     </a>
                   ))}
                 </div>
@@ -200,7 +198,7 @@ export const ContactSection = () => {
                         placeholder="e.g. Alex Morgan"
                         className={`custom-input ${errors.name ? 'is-invalid' : ''}`}
                         aria-invalid={!!errors.name}
-                        aria-describedby={errors.name ? "name-error" : undefined}
+                        aria-describedby={errors.name ? 'name-error' : undefined}
                       />
                       {errors.name && <div id="name-error" className="invalid-feedback font-mono small">{errors.name}</div>}
                     </Form.Group>
@@ -217,7 +215,7 @@ export const ContactSection = () => {
                         placeholder="alex@company.com"
                         className={`custom-input ${errors.email ? 'is-invalid' : ''}`}
                         aria-invalid={!!errors.email}
-                        aria-describedby={errors.email ? "email-error" : undefined}
+                        aria-describedby={errors.email ? 'email-error' : undefined}
                       />
                       {errors.email && <div id="email-error" className="invalid-feedback font-mono small">{errors.email}</div>}
                     </Form.Group>
@@ -231,10 +229,10 @@ export const ContactSection = () => {
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
-                        placeholder="Frontend Engineering Opportunity"
+                        placeholder="Full-Stack Engineering Opportunity"
                         className={`custom-input ${errors.subject ? 'is-invalid' : ''}`}
                         aria-invalid={!!errors.subject}
-                        aria-describedby={errors.subject ? "subject-error" : undefined}
+                        aria-describedby={errors.subject ? 'subject-error' : undefined}
                       />
                       {errors.subject && <div id="subject-error" className="invalid-feedback font-mono small">{errors.subject}</div>}
                     </Form.Group>
@@ -252,7 +250,7 @@ export const ContactSection = () => {
                         placeholder="Describe your project requirements or team role..."
                         className={`custom-input ${errors.message ? 'is-invalid' : ''}`}
                         aria-invalid={!!errors.message}
-                        aria-describedby={errors.message ? "message-error" : undefined}
+                        aria-describedby={errors.message ? 'message-error' : undefined}
                       />
                       {errors.message && <div id="message-error" className="invalid-feedback font-mono small">{errors.message}</div>}
                     </Form.Group>
@@ -262,7 +260,7 @@ export const ContactSection = () => {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn-cyan w-100 w-md-auto px-4 d-inline-flex align-items-center justify-content-center gap-2"
+                      className="btn-navy w-100 w-md-auto px-4 d-inline-flex align-items-center justify-content-center gap-2"
                       aria-label="Send Contact Message"
                     >
                       {isSubmitting ? (

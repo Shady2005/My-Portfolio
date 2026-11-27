@@ -11,9 +11,9 @@ export const CvModal = ({ show, onHide, cvUrl = '/Shady_Hawwary_CV.pdf' }) => {
       contentClassName="cv-modal-content"
       aria-labelledby="cv-modal-title"
     >
-      <Modal.Header closeButton className="border-secondary border-opacity-25 py-3">
+      <Modal.Header closeButton style={{ borderBottom: '1px solid var(--border-color)' }} className="py-3">
         <Modal.Title id="cv-modal-title" className="h5 fw-bold d-flex align-items-center gap-2" style={{ color: 'var(--text-main)' }}>
-          <i className="bi bi-file-earmark-pdf-fill text-danger fs-4" aria-hidden="true"></i>
+          <i className="bi bi-file-earmark-pdf-fill text-navy-accent fs-4" aria-hidden="true"></i>
           Curriculum Vitae — Shady Hawwary
         </Modal.Title>
       </Modal.Header>
@@ -31,20 +31,20 @@ export const CvModal = ({ show, onHide, cvUrl = '/Shady_Hawwary_CV.pdf' }) => {
               href={cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-cyan font-mono"
+              className="btn btn-navy font-mono"
             >
               Open PDF in New Tab
             </a>
           </div>
         </iframe>
       </Modal.Body>
-      <Modal.Footer className="border-secondary border-opacity-25 py-2 d-flex justify-content-between flex-wrap gap-2">
+      <Modal.Footer style={{ borderTop: '1px solid var(--border-color)' }} className="py-2 d-flex justify-content-between flex-wrap gap-2">
         <div className="d-flex align-items-center gap-2">
           <a
             href={cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-sm btn-outline-tech font-mono d-inline-flex align-items-center gap-1"
+            className="btn btn-sm btn-outline-navy font-mono d-inline-flex align-items-center gap-1"
           >
             <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in New Tab
           </a>
@@ -53,11 +53,11 @@ export const CvModal = ({ show, onHide, cvUrl = '/Shady_Hawwary_CV.pdf' }) => {
           <a
             href={cvUrl}
             download="Shady_Hawwary_CV.pdf"
-            className="btn btn-sm btn-cyan font-mono d-inline-flex align-items-center gap-1"
+            className="btn btn-sm btn-navy font-mono d-inline-flex align-items-center gap-1"
           >
             <i className="bi bi-download" aria-hidden="true"></i> Download PDF
           </a>
-          <Button variant="secondary" size="sm" className="font-mono px-3" onClick={onHide}>
+          <Button variant="link" size="sm" className="btn-outline-navy text-decoration-none font-mono px-3 py-1" onClick={onHide}>
             Close
           </Button>
         </div>

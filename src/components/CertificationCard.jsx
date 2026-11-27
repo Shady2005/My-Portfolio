@@ -12,7 +12,7 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
   };
 
   return (
-    <Card className="tech-card border-0 h-100 d-flex flex-column overflow-hidden">
+    <Card className="tech-card h-100 d-flex flex-column overflow-hidden">
       {item.image && (
         <div
           className="cert-img-wrapper position-relative"
@@ -30,7 +30,7 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
           />
           <div className="cert-img-overlay d-flex flex-column align-items-center justify-content-center">
             <i className="bi bi-arrows-angle-expand fs-4 text-white mb-1" aria-hidden="true"></i>
-            <span className="badge bg-dark bg-opacity-75 text-white font-mono small px-2 py-1 border border-secondary">
+            <span className="badge font-mono small px-2 py-1" style={{ backgroundColor: '#0F172A', color: '#FFFFFF', border: '1px solid #93C5FD' }}>
               Click to view full image
             </span>
           </div>
@@ -40,18 +40,20 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
       <div className="p-4 d-flex flex-column justify-content-between flex-grow-1">
         <div>
           <div className="d-flex align-items-center justify-content-between mb-3 gap-2 flex-wrap">
-            <span className="font-mono small fw-semibold" style={{ color: isExperience ? 'var(--accent-emerald)' : 'var(--accent-cyan)' }}>
+            <span className="font-mono small fw-semibold text-navy-accent">
               <i className={`bi ${isExperience ? 'bi-briefcase-fill' : 'bi-award-fill'} me-2`} aria-hidden="true"></i>
-              {isExperience ? 'Practical Experience' : 'Official Certification'}
+              {isExperience ? 'Experience & Leadership' : 'Official Certification'}
             </span>
-            <span className="badge font-mono px-2 py-1" style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-main)', border: '1px solid var(--border-color)', fontSize: '0.75rem' }}>
-              {item.date}
-            </span>
+            {item.date && (
+              <span className="tech-badge-soft" style={{ fontSize: '0.73rem' }}>
+                {item.date}
+              </span>
+            )}
           </div>
           <h3 className="h5 fw-bold mb-2" style={{ color: 'var(--text-main)' }}>
             {item.title}
           </h3>
-          <p className="small font-mono mb-2 fw-medium" style={{ color: 'var(--accent-blue)' }}>
+          <p className="small font-mono mb-2 fw-semibold text-navy-accent">
             {item.issuer || item.company}
           </p>
           {item.role && (
@@ -65,8 +67,8 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
           </p>
           {item.topics && (
             <div className="mt-3 pt-2" style={{ borderTop: '1px dashed var(--border-color)' }}>
-              <p className="small font-mono fw-semibold mb-2" style={{ color: 'var(--accent-cyan)', fontSize: '0.8rem' }}>
-                <i className="bi bi-patch-check-fill me-1"></i> Key Skills & Topics Learned:
+              <p className="small font-mono fw-semibold mb-2 text-navy-accent" style={{ fontSize: '0.8rem' }}>
+                <i className="bi bi-patch-check-fill me-1" aria-hidden="true"></i> Key Skills &amp; Topics Learned:
               </p>
               <ul className="list-unstyled mb-0 ps-1" style={{ fontSize: '0.825rem' }}>
                 {item.topics.map((topic, index) => (
@@ -89,7 +91,7 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
                 href={item.credentialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-info text-decoration-none small font-mono d-inline-flex align-items-center gap-1 fw-medium"
+                className="text-navy-accent text-decoration-none small font-mono d-inline-flex align-items-center gap-1 fw-semibold"
                 aria-label={`Verify credential for ${item.title}`}
               >
                 Verify Credential <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i>
@@ -100,7 +102,7 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
               <button
                 type="button"
                 onClick={() => onSelectImage?.(item)}
-                className="btn btn-sm btn-outline-tech font-mono py-1 px-2 d-inline-flex align-items-center gap-1 ms-auto"
+                className="btn btn-sm btn-outline-navy font-mono py-1 px-2 d-inline-flex align-items-center gap-1 ms-auto"
                 style={{ fontSize: '0.8rem' }}
                 aria-label={`View ${item.title} certificate modal`}
               >
@@ -115,4 +117,3 @@ export const CertificationCard = memo(({ item, onSelectImage }) => {
 });
 
 CertificationCard.displayName = 'CertificationCard';
-

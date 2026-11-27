@@ -1,20 +1,65 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar, Nav, Container, Button } from 'react-bootstrap';
 
-export const HeaderNav = () => {
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem('shady_portfolio_theme');
-    if (savedTheme) return savedTheme;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  });
+const STORAGE_KEY = 'shady_portfolio_theme';
 
+const getSystemScheme = () => {
+  if (typeof window !== 'undefined' && window.matchMedia) {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light';
+};
+
+const getStoredScheme = () => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch {
+    return null;
+  }
+};
+
+const applyThemeToDocument = (override, resolvedScheme) => {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) {
+    meta.content = override ?? 'light dark';
+  }
+  document.documentElement.setAttribute('data-theme', resolvedScheme);
+};
+
+export const HeaderNav = ({ onReplayIntro }) => {
+  const [override, setOverride] = useState(() => getStoredScheme());
+  const [systemScheme, setSystemScheme] = useState(() => getSystemScheme());
   const [activeSection, setActiveSection] = useState('hero');
   const [expanded, setExpanded] = useState(false);
 
+  const resolvedTheme = override ?? systemScheme;
+
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('shady_portfolio_theme', theme);
-  }, [theme]);
+    applyThemeToDocument(override, resolvedTheme);
+  }, [override, resolvedTheme]);
+
+  // Listen for OS color-scheme changes and cross-tab localStorage updates
+  useEffect(() => {
+    const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+    const handleMediaChange = (event) => {
+      setSystemScheme(event.matches ? 'dark' : 'light');
+    };
+    const handleStorageChange = (event) => {
+      if (event.key === STORAGE_KEY) {
+        const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+        setOverride(next);
+      }
+    };
+
+    mediaQuery?.addEventListener('change', handleMediaChange);
+    window.addEventListener('storage', handleStorageChange);
+
+    return () => {
+      mediaQuery?.removeEventListener('change', handleMediaChange);
+      window.removeEventListener('storage', handleStorageChange);
+    };
+  }, []);
 
   useEffect(() => {
     const sectionIds = ['hero', 'projects', 'certifications', 'resume', 'contact'];
@@ -43,7 +88,24 @@ export const HeaderNav = () => {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    const target = resolvedTheme === 'dark' ? 'light' : 'dark';
+    const currentSystem = getSystemScheme();
+
+    if (target === currentSystem) {
+      setOverride(null);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore storage errors if blocked
+      }
+    } else {
+      setOverride(target);
+      try {
+        localStorage.setItem(STORAGE_KEY, target);
+      } catch {
+        // Ignore storage errors if blocked
+      }
+    }
   };
 
   const handleNavClick = () => {
@@ -56,38 +118,31 @@ export const HeaderNav = () => {
       expanded={expanded}
       onToggle={(nextExpanded) => setExpanded(nextExpanded)}
       fixed="top"
-      className="py-2"
-      style={{
-        backgroundColor: 'var(--nav-bg)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        borderBottom: '1px solid var(--border-color)',
-        transition: 'background-color 0.3s ease, border-color 0.3s ease'
-      }}
+      className="py-2 portfolio-navbar"
     >
       <Container className="d-flex align-items-center justify-content-between">
         <Navbar.Brand
           href="#hero"
-          onClick={handleNavClick}
-          className="fw-bold fs-5 font-mono d-flex align-items-center gap-1.5 text-nowrap my-0 py-0"
-          style={{ color: 'var(--text-main)' }}
+          onClick={(e) => {
+            handleNavClick();
+            if (onReplayIntro) {
+              e.preventDefault();
+              onReplayIntro();
+            }
+          }}
+          title="Replay Intro"
+          className="fw-bold fs-5 font-mono d-flex align-items-center gap-1 text-nowrap my-0 py-0 navbar-brand-navy"
         >
-          <span className="text-info">&lt;</span>ShadyHawwary <span className="text-info">/&gt;</span>
+          <span className="nav-bracket">&lt;</span>ShadyHawwary <span className="nav-bracket">/&gt;</span>
         </Navbar.Brand>
 
         <Navbar.Toggle
           aria-controls="main-navbar-nav"
-          className="border-0 shadow-none p-0 text-light focus-ring ms-auto"
+          className="border-0 shadow-none p-0 ms-auto"
           aria-label="Toggle navigation menu"
         >
-          <div
-            className="d-flex align-items-center justify-content-center px-2 py-1 rounded-3"
-            style={{
-              backgroundColor: 'var(--bg-card)',
-              border: '1px solid var(--border-color)'
-            }}
-          >
-            <i className={`bi ${expanded ? 'bi-x-lg' : 'bi-list'} fs-3`} style={{ color: 'var(--accent-cyan)' }}></i>
+          <div className="d-flex align-items-center justify-content-center px-2 py-1 rounded-3 nav-hamburger-box">
+            <i className={`bi ${expanded ? 'bi-x-lg' : 'bi-list'} fs-3`} aria-hidden="true"></i>
           </div>
         </Navbar.Toggle>
 
@@ -96,56 +151,59 @@ export const HeaderNav = () => {
             <Nav.Link
               href="#hero"
               onClick={handleNavClick}
-              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'hero' ? 'active text-info' : ''}`}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'hero' ? 'active' : ''}`}
             >
               About
             </Nav.Link>
             <Nav.Link
               href="#projects"
               onClick={handleNavClick}
-              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'projects' ? 'active text-info' : ''}`}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'projects' ? 'active' : ''}`}
             >
               Projects
             </Nav.Link>
             <Nav.Link
               href="#certifications"
               onClick={handleNavClick}
-              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'certifications' ? 'active text-info' : ''}`}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'certifications' ? 'active' : ''}`}
             >
               Credentials &amp; Experience
             </Nav.Link>
             <Nav.Link
               href="#resume"
               onClick={handleNavClick}
-              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'resume' ? 'active text-info' : ''}`}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'resume' ? 'active' : ''}`}
             >
               Resume / CV
             </Nav.Link>
             <Nav.Link
               href="#contact"
               onClick={handleNavClick}
-              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'contact' ? 'active text-info' : ''}`}
+              className={`nav-link-custom text-nowrap px-2 py-2 py-md-1 fw-medium ${activeSection === 'contact' ? 'active' : ''}`}
             >
               Contact
             </Nav.Link>
             <Button
-              variant="outline-tech"
+              type="button"
+              variant="link"
               size="sm"
               onClick={() => {
                 toggleTheme();
                 handleNavClick();
               }}
-              className="font-mono text-nowrap d-inline-flex align-items-center justify-content-center gap-1.5 w-100 w-md-auto mt-2 mt-md-0 py-1.5 px-2.5"
+              className="nav-theme-btn text-decoration-none font-mono text-nowrap d-inline-flex align-items-center justify-content-center gap-2 w-100 w-md-auto mt-2 mt-md-0 py-1 px-3"
               style={{ fontSize: '0.825rem' }}
-              aria-label="Toggle Theme"
+              aria-label={resolvedTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
-              {theme === 'dark' ? (
+              {resolvedTheme === 'dark' ? (
                 <>
-                  <i className="bi bi-sun-fill text-warning"></i> Light Mode
+                  <i className="bi bi-sun-fill" style={{ color: '#FDE047' }} aria-hidden="true"></i>
+                  <span>Light Mode</span>
                 </>
               ) : (
                 <>
-                  <i className="bi bi-moon-stars-fill text-info"></i> Dark Mode
+                  <i className="bi bi-moon-stars-fill" style={{ color: '#93C5FD' }} aria-hidden="true"></i>
+                  <span>Dark Mode</span>
                 </>
               )}
             </Button>
@@ -155,4 +213,3 @@ export const HeaderNav = () => {
     </Navbar>
   );
 };
-

@@ -22,18 +22,12 @@ const SectionLoader = () => (
 export function App() {
   const [showIntro, setShowIntro] = useState(true);
   const [introRunId, setIntroRunId] = useState(0);
-  const [showSoundPill, setShowSoundPill] = useState(false);
 
   const handleIntroComplete = useCallback(() => {
     setShowIntro(false);
   }, []);
 
-  const handleAutoplayBlocked = useCallback(() => {
-    setShowSoundPill(true);
-  }, []);
-
   const handleReplayIntro = useCallback(() => {
-    setShowSoundPill(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
     setIntroRunId((prev) => prev + 1);
     setShowIntro(true);
@@ -45,7 +39,6 @@ export function App() {
         <IntroSplash
           key={introRunId}
           onComplete={handleIntroComplete}
-          onAutoplayBlocked={handleAutoplayBlocked}
         />
       )}
       <HeaderNav onReplayIntro={handleReplayIntro} />
@@ -59,27 +52,6 @@ export function App() {
         </Suspense>
       </main>
       <FooterShell />
-
-      {!showIntro && showSoundPill && (
-        <div className="intro-sound-pill-wrap" role="region" aria-label="Intro sound replay">
-          <button
-            type="button"
-            className="intro-sound-pill-btn"
-            onClick={handleReplayIntro}
-          >
-            <i className="bi bi-volume-up-fill" style={{ color: '#93C5FD' }} aria-hidden="true"></i>
-            <span>Enable Sound / Replay Intro</span>
-          </button>
-          <button
-            type="button"
-            className="intro-sound-pill-close"
-            onClick={() => setShowSoundPill(false)}
-            aria-label="Dismiss sound button"
-          >
-            <i className="bi bi-x" aria-hidden="true"></i>
-          </button>
-        </div>
-      )}
     </div>
   );
 }

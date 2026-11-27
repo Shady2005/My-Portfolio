@@ -7,7 +7,7 @@ const COLLISION_SOUND_DELAY_MS = 250;
 const EXIT_START_MS = 1500;
 const EXIT_TRANSITION_MS = 400;
 
-export const IntroSplash = ({ onComplete, onAutoplayBlocked }) => {
+export const IntroSplash = ({ onComplete }) => {
   const dialogRef = useRef(null);
   const audioRef = useRef(null);
   const hasExitedRef = useRef(false);
@@ -165,8 +165,7 @@ export const IntroSplash = ({ onComplete, onAutoplayBlocked }) => {
             removeUnlockListeners();
           })
           .catch(() => {
-            // Autoplay blocked on fresh F5 refresh prior to user gesture
-            onAutoplayBlocked?.();
+            // Autoplay blocked prior to interaction — silently unlock on first tap/key during intro
             if (!unlockAttached && !hasExitedRef.current) {
               unlockAttached = true;
               window.addEventListener('pointerdown', handleGestureUnlock, { once: true, capture: true });
@@ -207,7 +206,7 @@ export const IntroSplash = ({ onComplete, onAutoplayBlocked }) => {
       }
       stopAudioImmediately();
     };
-  }, [onAutoplayBlocked, stopAudioImmediately, triggerExit]);
+  }, [stopAudioImmediately, triggerExit]);
 
   const handleDialogCancel = (e) => {
     e.preventDefault();
@@ -252,15 +251,6 @@ export const IntroSplash = ({ onComplete, onAutoplayBlocked }) => {
           <p className="intro-name-text">SHADY HAWWARY</p>
         </div>
       </div>
-
-      <button
-        type="button"
-        className="intro-skip-btn"
-        onClick={() => triggerExit(true)}
-        aria-label="Skip intro animation"
-      >
-        Skip
-      </button>
     </dialog>
   );
 };

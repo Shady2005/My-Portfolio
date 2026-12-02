@@ -871,6 +871,65 @@ code, pre, .font-mono {
   box-shadow: var(--shadow-card-hover) !important;
 }
 
+.cv-preview-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cv-preview-file {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cv-preview-filename {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cv-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cv-preview-action-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.38rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 639.98px) {
+  .cv-preview-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.85rem !important;
+  }
+
+  .cv-preview-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .cv-preview-action-btn {
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}
+
 /* ==========================================================================
    Forced Colors Mode (Windows High Contrast) Support
    ========================================================================== */

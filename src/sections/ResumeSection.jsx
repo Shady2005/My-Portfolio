@@ -94,29 +94,33 @@ export const ResumeSection = () => {
           {/* Right Column: Live Embedded PDF Viewer Frame */}
           <Col lg={7}>
             <div className="cv-preview-card position-relative rounded-3 overflow-hidden shadow-lg">
-              <div className="d-flex align-items-center justify-content-between p-3" style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-color)' }}>
-                <div className="d-flex align-items-center gap-2">
-                  <i className="bi bi-file-pdf-fill text-navy-accent fs-5" aria-hidden="true"></i>
-                  <span className="font-mono small fw-semibold" style={{ color: 'var(--text-main)' }}>
+              <div className="cv-preview-header p-3" style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-color)' }}>
+                <div className="cv-preview-file">
+                  <i className="bi bi-file-pdf-fill text-navy-accent fs-5 flex-shrink-0" aria-hidden="true"></i>
+                  <span
+                    className="cv-preview-filename font-mono small fw-semibold"
+                    style={{ color: 'var(--text-main)' }}
+                    title="Shady_Hawwary_CV.pdf"
+                  >
                     Shady_Hawwary_CV.pdf
                   </span>
                 </div>
-                <div className="d-flex align-items-center gap-2">
+                <div className="cv-preview-actions">
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-navy font-mono py-1 px-2 d-flex align-items-center gap-1"
+                    className="btn btn-sm btn-outline-navy font-mono cv-preview-action-btn d-inline-flex align-items-center justify-content-center gap-1"
                     onClick={() => setShowModal(true)}
-                    style={{ fontSize: '0.75rem' }}
                   >
-                    <i className="bi bi-arrows-fullscreen" aria-hidden="true"></i> Expand
+                    <i className="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                    <span>Expand</span>
                   </button>
                   <a
                     href={cvUrl}
                     download="Shady_Hawwary_CV.pdf"
-                    className="btn btn-sm btn-navy font-mono py-1 px-2 d-flex align-items-center gap-1"
-                    style={{ fontSize: '0.75rem' }}
+                    className="btn btn-sm btn-navy font-mono cv-preview-action-btn d-inline-flex align-items-center justify-content-center gap-1"
                   >
-                    <i className="bi bi-download" aria-hidden="true"></i> Download
+                    <i className="bi bi-download" aria-hidden="true"></i>
+                    <span>Download</span>
                   </a>
                 </div>
               </div>
